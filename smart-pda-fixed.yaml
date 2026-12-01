@@ -21,8 +21,8 @@ psram:
   speed: 80MHz
 
 wifi:
-  ssid: "XiaoMi"
-  password: "15816141921"
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
   fast_connect: false
   enable_btm: true
   enable_rrm: true
@@ -531,19 +531,19 @@ text_sensor:
 # 字体
 # =================================================================
 font:
-  - file: "fonts/misans.ttf"
+  - file: "gfonts://Noto Sans SC"
     id: font_time
     size: 72
     bpp: 4
     glyphs: [" ", "0123456789:-"]
   
-  - file: "fonts/misans.ttf"
+  - file: "gfonts://Noto Sans SC"
     id: font_temp
     size: 38
     bpp: 4
     glyphs: [" ", "-0123456789.°C"]
   
-  - file: "fonts/misans.ttf"
+  - file: "gfonts://Noto Sans SC"
     id: font_date
     size: 20
     bpp: 2
@@ -556,7 +556,7 @@ font:
       - "端午秋阳除夕腊小年国庆劳动建军党妇女青儿童教师父母亲寒衣植树龙抬头"
       - "立水惊蛰分谷满芒种夏至暑大处白露霜降冬服务键常模式运行可网络信号强关开"
   
-  - file: "fonts/misans.ttf"
+  - file: "gfonts://Noto Sans SC"
     id: font_small
     size: 16
     bpp: 2
@@ -569,37 +569,37 @@ font:
       - "端午秋阳除夕腊小年国庆劳动建军党妇女青儿童教师父母亲寒衣植树龙抬头"
       - "立水惊蛰分谷满芒种夏至暑大处白露霜降冬服务键常模式运行可网络信号强关开"
   
-  - file: "fonts/misans.ttf"
+  - file: "gfonts://Noto Sans SC"
     id: font_lunar
     size: 18
     bpp: 2
     glyphs: [" ", "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-农历初十廿卅一二三四五六七八九正月冬腊闰年甲乙丙丁戊己庚辛壬癸子丑寅卯辰巳午未申酉戌亥鼠牛虎兔龙蛇马羊猴鸡狗猪生肖：·"]
   
-  - file: "fonts/misans.ttf"
+  - file: "gfonts://Noto Sans SC"
     id: font_pve_val
     size: 24
     bpp: 4
     glyphs: [" ", "0123456789%na"]
   
-  - file: "fonts/materialdesignicons-webfont.ttf"
+  - file: "https://raw.githubusercontent.com/Templarian/MaterialDesign-Webfont/v7.4.47/fonts/materialdesignicons-webfont.ttf"
     id: font_mdi_status
     size: 22
     bpp: 4
     glyphs: ["\U000F05A9", "\U000F05A8", "\U000F05A7", "\U000F05A6", "\U000F05AA", "\U000F00AF", "\U000F02DC", "\U000F0599", "\U000F050F", "\U000F0450"]
   
-  - file: "fonts/materialdesignicons-webfont.ttf"
+  - file: "https://raw.githubusercontent.com/Templarian/MaterialDesign-Webfont/v7.4.47/fonts/materialdesignicons-webfont.ttf"
     id: font_mdi_weather
     size: 46 
     bpp: 4
     glyphs: ["\U000F0599", "\U000F0590", "\U000F0594", "\U000F0595", "\U000F0596", "\U000F0597", "\U000F0598"]
   
-  - file: "fonts/materialdesignicons-webfont.ttf"
+  - file: "https://raw.githubusercontent.com/Templarian/MaterialDesign-Webfont/v7.4.47/fonts/materialdesignicons-webfont.ttf"
     id: font_mdi_small
     size: 18
     bpp: 2
     glyphs: ["\U000F050F", "\U000F058E", "\U000F059B", "\U000F004D"]
   
-  - file: "fonts/materialdesignicons-webfont.ttf"
+  - file: "https://raw.githubusercontent.com/Templarian/MaterialDesign-Webfont/v7.4.47/fonts/materialdesignicons-webfont.ttf"
     id: font_mdi_apps
     size: 40
     bpp: 4

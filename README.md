@@ -1,5 +1,13 @@
 # ESPHome Smart PDA
 
+基于 ESP32-S3 和 LVGL 的智能家居触屏，汇集时间、天气、农历和 Home Assistant 实体。
+
+[版本下载](https://github.com/Jane84894/esp-smart-screen/releases) · [自动构建](https://github.com/Jane84894/esp-smart-screen/actions)
+
+从 Releases 下载配置包，用示例创建自己的 `secrets.yaml`，用 `openssl rand -base64 32` 生成每台设备的 API 加密密钥，根据下文检查设备引脚与 Home Assistant 实体。执行 `esphome compile smart-pda-fixed.yaml` 生成当前设备的固件。GitHub Actions 用占位配置验证编译，推送 `v*` 版本标签后发布 YAML 配置包。
+
+Releases provide the ESPHome YAML and a secrets template. Set your own values and compile locally.
+
 基于 ESP32-S3 的智能家居控制面板，支持 LVGL 图形界面，显示时间、天气、农历、虚拟机状态等信息。
 
 Smart home control panel based on ESP32-S3 with LVGL graphics interface, displaying time, weather, lunar calendar, VM status, and more.

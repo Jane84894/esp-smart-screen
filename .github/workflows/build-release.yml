@@ -1,0 +1,80 @@
+name: Build and release
+
+on:
+  push:
+    branches: [main]
+    tags: ['v[0-9]*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate and compile ESPHome firmware
+        env:
+          ESPHOME_VERSION: '2026.5.2'
+        run: |
+          python -m pip install "esphome==$ESPHOME_VERSION"
+          config=smart-pda-fixed.yaml
+          secrets="$(dirname "$config")/secrets.yaml"
+          cat > "$secrets" <<'EOF'
+          wifi_ssid: ci-placeholder
+          wifi_password: ci-placeholder-password
+          ap_password: ci-placeholder-password
+          api_key: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+          ota_password: ci-placeholder-password
+          ha_token: ci-placeholder
+          ha_url: http://192.0.2.1:8123
+          wled_host: 192.0.2.1
+          EOF
+          esphome compile "$config"
+      - name: Package the source configuration
+        run: |
+          mkdir release
+          git archive --format=zip -o "release/esp-smart-screen-config.zip" HEAD README.md smart-pda-fixed.yaml secrets.example.yaml .gitignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-files
+          path: release/*
+          if-no-files-found: error
+
+  release:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency: release-${{ github.ref }}
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-files
+          path: release
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          shopt -s nullglob
+          assets=(release/*)
+          test "${#assets[@]}" -gt 0
+          (cd release && sha256sum -- * > ../SHA256SUMS.txt)
+          options=(--verify-tag --generate-notes)
+          if [[ "$TAG" == *-* ]]; then
+            options+=(--prerelease)
+          fi
+          gh release create "$TAG" "${assets[@]}" SHA256SUMS.txt "${options[@]}"
