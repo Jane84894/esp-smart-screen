@@ -354,26 +354,6 @@ sensor:
     id: ha_lunar_day_num
     entity_id: sensor.nong_li_ri_qi_2
 
-  - platform: homeassistant
-    id: ha_sheng_xiao
-    entity_id: sensor.sheng_xiao
-    on_value:
-      then:
-        - lambda: |-
-            if (id(zodiac_label) != nullptr && id(ha_sheng_xiao).has_state() && !id(ha_sheng_xiao).state.empty()) {
-              lv_label_set_text(id(zodiac_label), ("🐴 " + id(ha_sheng_xiao).state).c_str());
-            }
-
-  - platform: homeassistant
-    id: ha_gan_zhi_nian
-    entity_id: sensor.gan_zhi_nian
-    on_value:
-      then:
-        - lambda: |-
-            if (id(festival_label) != nullptr && id(ha_gan_zhi_nian).has_state() && !id(ha_gan_zhi_nian).state.empty()) {
-              lv_label_set_text(id(festival_label), id(ha_gan_zhi_nian).state.c_str());
-            }
-
   # PVE
   - platform: homeassistant
     id: ha_pve_max_cpu
@@ -516,6 +496,26 @@ text_sensor:
               else if (state == "windy" || state == "风") { icon = "\U000F0598"; cond = "大风"; }
               lv_label_set_text(id(weather_icon), icon.c_str());
               lv_label_set_text(id(weather_cond), cond.c_str());
+            }
+
+  - platform: homeassistant
+    id: ha_sheng_xiao
+    entity_id: sensor.sheng_xiao
+    on_value:
+      then:
+        - lambda: |-
+            if (id(zodiac_label) != nullptr && id(ha_sheng_xiao).has_state() && !id(ha_sheng_xiao).state.empty()) {
+              lv_label_set_text(id(zodiac_label), ("🐴 " + id(ha_sheng_xiao).state).c_str());
+            }
+
+  - platform: homeassistant
+    id: ha_gan_zhi_nian
+    entity_id: sensor.gan_zhi_nian
+    on_value:
+      then:
+        - lambda: |-
+            if (id(festival_label) != nullptr && id(ha_gan_zhi_nian).has_state() && !id(ha_gan_zhi_nian).state.empty()) {
+              lv_label_set_text(id(festival_label), id(ha_gan_zhi_nian).state.c_str());
             }
 
   - platform: homeassistant
