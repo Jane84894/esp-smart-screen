@@ -100,7 +100,6 @@ display:
       number: 45
       ignore_strapping_warning: true
     invert_colors: true
-    rotation: 180
     init_sequence:
       - [0xff, 0xa5]
       - [0x36, 0xc0]
@@ -672,6 +671,7 @@ interval:
 # LVGL UI
 # =================================================================
 lvgl:
+  rotation: 180
   displays: 
     - my_display 
   color_depth: 16
